@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight AI — Financial Anomaly Investigation Agent</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- ChartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-glow"></div>
+        <i class="fa-solid fa-brain brand-icon"></i>
+        <h2>FinSight <span>AI</span></h2>
+      </div>
+
+      <div class="section-title">WATCHLIST & ANOMALIES</div>
+      <div class="watchlist" id="watchlist">
+        <!-- Dynamic content filled by JS -->
+      </div>
+
+      <div class="section-title">ACTIVE PIPELINE STATUS</div>
+      <div class="pipeline-status">
+        <div class="status-item active" id="status-fetcher">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span>Data Fetcher Agent</span>
+          <span class="status-dot green"></span>
+        </div>
+        <div class="status-item" id="status-miner">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>News Miner Agent</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="status-item" id="status-debate">
+          <i class="fa-solid fa-comments"></i>
+          <span>Debate Engine</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="status-item" id="status-moderator">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Moderator Evaluator</span>
+          <span class="status-dot"></span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="agent-model">
+          <i class="fa-solid fa-robot"></i>
+          <span>FinSight Engine v1.2</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="header-search">
+          <i class="fa-solid fa-microchip-outline icon"></i>
+          <span class="pulse-icon"></span>
+          <span class="status-text">SYSTEM ACTIVE: Monitoring live market feeds...</span>
+        </div>
+        <div class="user-profile">
+          <div class="profile-info">
+            <span class="name">Lead Analyst</span>
+            <span class="role">Human-in-the-Loop</span>
+          </div>
+          <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div class="dashboard-grid">
+        <!-- Stock Details & Chart Card -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <div class="stock-info">
+              <h1 id="stock-ticker">AAPL</h1>
+              <div class="stock-meta">
+                <span id="stock-name">Apple Inc.</span>
+                <span id="stock-price">$182.40</span>
+                <span id="stock-change" class="change-up">+5.20 (+2.9%)</span>
+              </div>
+            </div>
+            <div class="anomaly-tag red-glow" id="anomaly-tag">
+              <i class="fa-solid fa-triangle-exclamation"></i> <span id="anomaly-tag-text">ANOMALY DETECTED</span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="stockChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Investigation Report Panel -->
+        <div class="card report-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-file-shield text-indigo"></i> Investigation Report</h3>
+            <div class="confidence-badge" id="report-confidence">
+              <span>CONFIDENCE</span>
+              <strong id="confidence-percentage">92%</strong>
+            </div>
+          </div>
+          <div class="report-body">
+            <div class="report-section summary">
+              <h4>Primary Cause Assessment</h4>
+              <p id="report-summary-text">Analyzing anomaly...</p>
+            </div>
+            
+            <div class="report-section indicators">
+              <div class="indicator-pill" id="indicator-reliability">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <span class="label">Reliability Score</span>
+                  <span class="val" id="reliability-val">HIGH</span>
+                </div>
+              </div>
+              <div class="indicator-pill" id="indicator-action">
+                <i class="fa-solid fa-user-check"></i>
+                <div>
+                  <span class="label">Human Action</span>
+                  <span class="val" id="action-val">NO ACTION NEEDED</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-section sources">
+              <h4>Evidence & Source Logs</h4>
+              <ul class="source-list" id="report-sources-list">
+                <!-- Sources loaded dynamically -->
+              </ul>
+            </div>
+
+            <div class="human-feedback-actions">
+              <button class="btn btn-primary" id="btn-approve-report"><i class="fa-solid fa-circle-check"></i> Confirm Explanation</button>
+              <button class="btn btn-secondary" id="btn-flag-human"><i class="fa-solid fa-flag"></i> Flag for Manual Review</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent Debate Arena -->
+        <div class="card debate-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-terminal text-green"></i> Agent Debate Arena</h3>
+            <span class="live-tag"><span class="live-dot"></span> LIVE DISCUSSION</span>
+          </div>
+          <div class="terminal-body" id="debate-terminal">
+            <!-- Simulated logs scrolling -->
+          </div>
+        </div>
+
+        <!-- Cascade Risk Visualizer -->
+        <div class="card cascade-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-circle-nodes text-pink"></i> Cross-Asset Cascade Risk</h3>
+            <span class="subtitle">Systemic contagion assessment</span>
+          </div>
+          <div class="cascade-container">
+            <div class="cascade-visualizer" id="cascade-visualizer">
+              <!-- Visualized node graph elements -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator & Prompt Control -->
+        <div class="card simulator-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-sliders text-yellow"></i> Agent Controller & Shock Simulator</h3>
+          </div>
+          <div class="simulator-body">
+            <div class="control-row">
+              <div class="control-group">
+                <label for="sim-ticker">Select Stock</label>
+                <select id="sim-ticker">
+                  <option value="AAPL">AAPL (Apple)</option>
+                  <option value="TSLA">TSLA (Tesla)</option>
+                  <option value="NVDA">NVDA (NVIDIA)</option>
+                  <option value="AMZN">AMZN (Amazon)</option>
+                  <option value="MSFT">MSFT (Microsoft)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="sim-direction">Movement</label>
+                <select id="sim-direction">
+                  <option value="crash">Crash (Sharp Drop)</option>
+                  <option value="spike">Spike (Sharp Rise)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="sim-cause">Trigger Cause</label>
+                <select id="sim-cause">
+                  <option value="earnings">Earnings Surprise</option>
+                  <option value="sec">SEC Probe / Investigation</option>
+                  <option value="ceo">CEO Unexpected Departure</option>
+                  <option value="patent">Major Patent / Breakthrough</option>
+                  <option value="recall">Product Safety Recall</option>
+                  <option value="supply">Supply Chain Shock</option>
+                </select>
+              </div>
+              <button class="btn btn-trigger-sim" id="btn-run-sim">
+                <i class="fa-solid fa-play"></i> Trigger & Investigate
+              </button>
+            </div>
+
+            <!-- Prompt Override Section -->
+            <div class="prompt-override-section">
+              <label for="prompt-override"><i class="fa-solid fa-wand-magic-sparkles text-indigo"></i> Prompt-to-Agent Reinforcement (Direct the Agent's Focus)</label>
+              <div class="input-wrapper">
+                <input type="text" id="prompt-override" placeholder="e.g. 'Ignore the CEO rumor, check for patent approvals or competitor supply blocks...'">
+                <button class="btn btn-override" id="btn-submit-override"><i class="fa-solid fa-arrow-right"></i> Inject Focus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
